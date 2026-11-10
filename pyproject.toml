@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smartds-opendss"
+version = "1.0.0"
+authors = [{ name = "Rob Stallman", email = "rob.stallman@colorado.edu" }]
+description = "Load and solve SMART-DS circuits in OpenDSS."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICEN[CS]E*"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python",
+]
+dependencies = [
+    "altdss",
+    "fastparquet",
+    "matplotlib",
+    "networkx",
+    "numpy",
+    "opendssdirect.py",
+    "pandas",
+    "pyarrow",
+    "scipy",
+]
+requires-python = ">= 3.10"
+
+[project.optional-dependencies]
+dev = ["black", "pytest"]
+
+[project.urls]
+Repository = "https://github.com/HodgeLab/smartds-opendss"
+Issues = "https://github.com/HodgeLab/smartds-opendss/issues"
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "needs_data: requires the external SMART-DS dataset to be mounted (set SMART_DS_ROOT to relocate)",
+    "slow: solves many scenarios; deselect with -m 'not slow'",
+]
